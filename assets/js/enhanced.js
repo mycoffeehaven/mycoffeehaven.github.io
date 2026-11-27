@@ -657,10 +657,14 @@ function updateStatistics() {
     const estimatedMinutes = readChapters.length * 8;
     
     // Update stats panel
-    document.getElementById('stats-chapters-read')?.textContent = readChapters.length;
-    document.getElementById('stats-progress')?.textContent = Math.round((readChapters.length / totalChapters) * 100) + '%';
-    document.getElementById('stats-bookmarks')?.textContent = bookmarks.length;
-    document.getElementById('stats-total-time')?.textContent = estimatedMinutes + ' menit';
+    const elRead = document.getElementById('stats-chapters-read');
+    if (elRead) elRead.textContent = readChapters.length;
+    const elProg = document.getElementById('stats-progress');
+    if (elProg) elProg.textContent = Math.round((readChapters.length / totalChapters) * 100) + '%';
+    const elBkmk = document.getElementById('stats-bookmarks');
+    if (elBkmk) elBkmk.textContent = bookmarks.length;
+    const elTime = document.getElementById('stats-total-time');
+    if (elTime) elTime.textContent = estimatedMinutes + ' menit';
     
     // Update writing progress
     updateWritingProgress();

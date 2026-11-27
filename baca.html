@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Baca novel 'Aroma Kopi, Rasa Kenangan' karya Muhamad Farel Rizky Akbar secara nyaman di perangkat Anda.">
+  <title>Membaca, Aroma Kopi, Rasa Kenangan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/reader.css">
+  <link rel="icon" href="assets/images/coffee-icon.png" type="image/png">
+  <!-- Theme Init (Prevent FOUC) -->
+  <script>
+    (function() {
+      try {
+        const globalTheme = localStorage.getItem('ak_theme');
+        const readerTheme = localStorage.getItem('ak_reader_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = globalTheme === 'dark' || (!globalTheme && prefersDark);
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="reader-body theme-sepia font-serif">
+
+  <!-- Reading Progress Bar -->
+  <div class="reader-progress-track">
+    <div class="reader-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- Sticky Header Bar -->
+  <header class="reader-header" id="readerHeader">
+    <div class="reader-header-inner">
+      <a href="index.html" class="reader-back-btn" title="Kembali ke Beranda Novel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Beranda</span>
+      </a>
+
+      <div class="reader-title-center">
+        <div class="reader-chapter-pill" id="headerChapterPill">Bab 01</div>
+        <div class="reader-chapter-heading-small" id="headerChapterTitle">Memuat Bab...</div>
+      </div>
+
+      <div class="reader-header-actions">
+        <!-- Bookmark Button -->
+        <button class="reader-tool-btn" id="bookmarkBtn" title="Bookmark Bab Ini" aria-label="Bookmark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+
+        <!-- Quick Theme Toggle (Terang / Gelap) -->
+        <button class="reader-tool-btn" id="readerThemeToggleBtn" title="Ganti Mode Tampilan (Terang / Gelap)" aria-label="Ganti Tema">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <!-- Reader Settings (Font, Theme) -->
+        <button class="reader-tool-btn" id="openSettingsBtn" title="Pengaturan Tampilan Baca" aria-label="Pengaturan Font dan Tema">
+          Aa
+        </button>
+
+        <!-- Original PDF Mode -->
+        <button class="reader-tool-btn" id="openPdfBtn" title="Buka Dokumen PDF Asli" aria-label="Dokumen PDF" style="font-size:0.75rem; letter-spacing:0.05em;">
+          PDF
+        </button>
+
+        <!-- Table of Contents Drawer Toggle -->
+        <button class="reader-tool-btn" id="openTocBtn" title="Daftar Bab" aria-label="Daftar Bab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Article Body -->
+  <main class="reader-main">
+    <!-- Chapter Header Info -->
+    <header class="chapter-header-box">
+      <div class="chapter-number-badge" id="chapterNumberBadge">
+        Bab 01
+      </div>
+      <h1 class="chapter-main-title" id="chapterMainTitle">Memuat Bab...</h1>
+      
+      <div class="chapter-meta-line">
+        <span>Aroma Kopi, Rasa Kenangan</span>
+        <span>·</span>
+        <span>Muhamad Farel Rizky Akbar</span>
+      </div>
+    </header>
+
+    <!-- Novel Paragraphs Content -->
+    <article class="novel-content" id="novelContent">
+      <div style="text-align: center; padding: 4rem 0;">
+        <p style="font-style: italic; color: var(--r-text-muted);">Memuat naskah novel...</p>
+      </div>
+    </article>
+
+    <!-- End of Chapter Card -->
+    <section class="chapter-completion-card" id="chapterCompletionCard">
+      <span class="completion-tag">Bab Selesai Dibaca</span>
+      <h3>Perjalanan Terus Berlanjut</h3>
+      <p id="completionDesc">Lanjutkan kisah Rei dan Arletta di bab selanjutnya.</p>
+      <div class="completion-actions">
+        <button class="btn-next-chapter-big" id="btnNextBig">
+          <span>Baca Bab Selanjutnya</span>
+          <span>→</span>
+        </button>
+        <a href="bab.html" class="btn-secondary-outline">
+          Daftar Semua Bab
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <footer class="reader-bottombar">
+    <div class="reader-bottombar-inner">
+      <button class="reader-nav-btn" id="prevChapterBtn" disabled>
+        ← Sebelumnya
+      </button>
+
+      <button class="reader-toc-trigger" id="readerTocTrigger" title="Buka Daftar Bab">
+        <span id="tocTriggerText">Bab 1 <span class="keyboard-hint">(Daftar Bab)</span></span>
+      </button>
+
+      <button class="reader-nav-btn primary" id="nextChapterBtn">
+        Selanjutnya →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Reader Customization Modal (Aa) -->
+  <div class="settings-modal-backdrop" id="settingsModal">
+    <div class="settings-modal-content">
+      <div class="settings-header">
+        <h3>Pengaturan Tampilan Baca</h3>
+        <button class="settings-close-btn" id="closeSettingsBtn" aria-label="Tutup Pengaturan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Theme Selector -->
+      <div class="setting-group">
+        <span class="setting-group-label">Tema Warna Kertas</span>
+        <div class="theme-options-grid">
+          <button class="theme-pill-btn btn-sepia active" data-theme="theme-sepia">
+            <span class="theme-swatch swatch-sepia"></span>
+            <span>Krem Kopi</span>
+          </button>
+          <button class="theme-pill-btn btn-light" data-theme="theme-light">
+            <span class="theme-swatch swatch-light"></span>
+            <span>Putih</span>
+          </button>
+          <button class="theme-pill-btn btn-coffee" data-theme="theme-coffee">
+            <span class="theme-swatch swatch-coffee"></span>
+            <span>Espresso</span>
+          </button>
+          <button class="theme-pill-btn btn-dark" data-theme="theme-dark">
+            <span class="theme-swatch swatch-dark"></span>
+            <span>Malam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Font Size Selector -->
+      <div class="setting-group">
+        <span class="setting-group-label">Ukuran Teks</span>
+        <div class="font-size-controls">
+          <button class="btn-font-size" id="fontDecBtn" title="Kecilkan Huruf">A−</button>
+          <span class="font-size-display" id="fontSizeDisplay">18px</span>
+          <button class="btn-font-size" id="fontIncBtn" title="Besarkan Huruf">A+</button>
+        </div>
+      </div>
+
+      <!-- Font Family Selector -->
+      <div class="setting-group">
+        <span class="setting-group-label">Jenis Huruf</span>
+        <div class="font-family-toggle">
+          <button class="btn-font-family active" data-font="font-serif">
+            Serif (Klasik Buku)
+          </button>
+          <button class="btn-font-family" data-font="font-sans">
+            Sans (Modern Bersih)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table of Contents Drawer -->
+  <div class="toc-drawer-backdrop" id="tocDrawer">
+    <div class="toc-drawer-content">
+      <div class="toc-header">
+        <h3>Daftar Bab Novel</h3>
+        <button class="settings-close-btn" id="closeTocBtn" aria-label="Tutup Daftar Bab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="toc-list-wrap" id="tocList">
+        <!-- Rendered dynamically by reader.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Original PDF Viewer Fallback Modal -->
+  <div class="pdf-modal-backdrop" id="pdfModal">
+    <div class="pdf-modal-top">
+      <span id="pdfModalTitle" style="font-weight:600; font-size:0.95rem;">Dokumen PDF Asli</span>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <button class="btn-secondary-outline" id="downloadPdfBtn" title="Unduh File PDF Ini" style="padding: 0.4rem 1rem; font-size: 0.8rem; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color:#FAF5EE;">
+          Unduh PDF
+        </button>
+        <button class="settings-close-btn" id="closePdfBtn" style="color:#FAF5EE;" aria-label="Tutup PDF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pdf-frame-container">
+      <iframe id="pdfFrame" src="" title="PDF Draft Asli"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="readerToast"></div>
+
+  <!-- Chapter Data & Reader Scripts -->
+  <script src="assets/js/chapters-data.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>

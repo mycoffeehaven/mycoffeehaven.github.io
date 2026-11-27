@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF Viewer — Aroma Kopi, Rasa Kenangan</title>
+  <title>PDF Viewer, Aroma Kopi, Rasa Kenangan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,91 +18,31 @@
       --gold:        #C9A14A;
       --gold-light:  #E8C987;
       --cream:       #F3E9DC;
-      --cream-dim:   rgba(243,233,220,0.55);
+      --cream-dim:   rgba(243,233,220,0.65);
       --brown:       #A67B5B;
       --transition:  all 0.3s cubic-bezier(0.4,0,0.2,1);
     }
 
     html, body {
       height: 100%; background: var(--bg);
-      color: var(--cream); font-family: 'Inter', sans-serif;
+      color: var(--cream); font-family: 'Plus Jakarta Sans', sans-serif;
       overflow: hidden;
     }
 
-    /* ── Top Bar ── */
+    /* Top Bar */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: 58px;
-      background: rgba(30,18,8,0.92);
+      background: rgba(30,18,8,0.95);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center;
-      padding: 0 1.5rem; gap: 1rem;
+      padding: 0 1.25rem; gap: 1rem;
     }
-
-    .topbar-brand {
-      display: flex; align-items: center; gap: 0.6rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem; color: var(--cream);
-      text-decoration: none; white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .topbar-brand span:first-child { font-size: 1.2rem; }
-
-    .topbar-divider {
-      width: 1px; height: 20px;
-      background: var(--border); flex-shrink: 0;
-    }
-
-    .chapter-info {
-      flex: 1; min-width: 0;
-    }
-    .chapter-info-label {
-      font-size: 0.7rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--gold);
-      font-weight: 500;
-    }
-    .chapter-info-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.95rem; color: var(--cream);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-
-    .topbar-actions {
-      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 36px; height: 36px;
-      background: rgba(166,123,91,0.12);
-      border: 1px solid var(--border);
-      border-radius: 8px; color: var(--cream-dim);
-      font-size: 0.9rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: var(--transition); position: relative;
-    }
-    .icon-btn:hover {
-      background: rgba(201,161,74,0.15);
-      border-color: rgba(201,161,74,0.3);
-      color: var(--gold);
-    }
-    .icon-btn[data-bookmarked="true"] { color: var(--gold); }
-
-    .icon-btn .tooltip {
-      position: absolute; bottom: calc(100% + 8px); left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--cream); font-size: 0.72rem;
-      padding: 0.3rem 0.6rem; border-radius: 6px;
-      white-space: nowrap; pointer-events: none;
-      opacity: 0; transition: opacity 0.2s;
-    }
-    .icon-btn:hover .tooltip { opacity: 1; }
 
     .btn-back {
-      display: flex; align-items: center; gap: 0.5rem;
-      padding: 0 1rem; height: 36px;
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0 0.85rem; height: 36px;
       background: rgba(166,123,91,0.12);
       border: 1px solid var(--border);
       border-radius: 8px; color: var(--cream-dim);
@@ -112,608 +52,348 @@
     }
     .btn-back:hover { color: var(--cream); border-color: var(--brown); }
 
-    /* ── Reading Progress Bar ── */
-    .reading-progress {
-      position: fixed; top: 58px; left: 0; right: 0; z-index: 99;
-      height: 3px; background: rgba(166,123,91,0.1);
-    }
-    .reading-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--brown), var(--gold));
-      width: 0%; transition: width 0.3s ease;
+    .topbar-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; color: var(--cream);
+      text-decoration: none; white-space: nowrap;
     }
 
-    /* ── Main Layout ── */
+    .topbar-divider {
+      width: 1px; height: 20px;
+      background: var(--border);
+    }
+
+    .chapter-info {
+      flex: 1; min-width: 0;
+    }
+    .chapter-info-label {
+      font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 600;
+    }
+    .chapter-info-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: var(--cream);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .btn-switch-reader {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0 1rem; height: 36px;
+      background: linear-gradient(135deg, var(--gold), #987227);
+      color: #1A0D06; font-size: 0.82rem; font-weight: 600;
+      border-radius: 8px; text-decoration: none;
+      box-shadow: 0 2px 10px rgba(201,161,74,0.3);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-switch-reader:hover {
+      filter: brightness(1.1); transform: translateY(-1px);
+    }
+
+    .topbar-actions {
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .icon-btn {
+      width: 36px; height: 36px;
+      background: rgba(166,123,91,0.12);
+      border: 1px solid var(--border);
+      border-radius: 8px; color: var(--cream-dim);
+      font-size: 0.9rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .icon-btn:hover {
+      background: rgba(201,161,74,0.15);
+      border-color: rgba(201,161,74,0.3);
+      color: var(--gold);
+    }
+
+    /* Main Layout */
     .main {
       position: fixed;
-      top: 61px; bottom: 70px;
+      top: 58px; bottom: 65px;
       left: 0; right: 0;
       display: flex;
     }
 
-    /* ── Side Panel ── */
     .side-panel {
-      width: 260px; flex-shrink: 0;
+      width: 270px; flex-shrink: 0;
       background: var(--surface);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
-      transition: width 0.35s cubic-bezier(0.4,0,0.2,1),
-                  opacity 0.35s ease;
+      transition: width 0.3s ease, opacity 0.3s ease;
       overflow: hidden;
     }
     .side-panel.collapsed { width: 0; opacity: 0; }
 
     .side-panel-header {
-      padding: 1.25rem 1.25rem 0.75rem;
+      padding: 1.25rem;
       border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
     }
     .side-panel-header h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem; color: var(--cream); margin-bottom: 0.25rem;
+      font-size: 1.1rem; color: var(--cream);
     }
     .side-panel-header p {
       font-size: 0.75rem; color: var(--cream-dim);
     }
 
     .chapter-list {
-      flex: 1; overflow-y: auto; padding: 0.75rem 0;
+      flex: 1; overflow-y: auto; padding: 0.5rem 0;
     }
-    .chapter-list::-webkit-scrollbar { width: 4px; }
-    .chapter-list::-webkit-scrollbar-track { background: transparent; }
-    .chapter-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
     .chapter-item {
       display: flex; align-items: center; gap: 0.75rem;
-      padding: 0.75rem 1.25rem;
-      cursor: pointer; transition: var(--transition);
+      padding: 0.75rem 1.25rem; cursor: pointer;
       border-left: 3px solid transparent;
-      position: relative;
+      transition: var(--transition);
     }
     .chapter-item:hover { background: rgba(166,123,91,0.08); }
     .chapter-item.active {
-      background: rgba(201,161,74,0.1);
+      background: rgba(201,161,74,0.12);
       border-left-color: var(--gold);
     }
     .chapter-item.locked { opacity: 0.45; cursor: not-allowed; }
 
     .chapter-item-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem; font-weight: 300;
-      color: rgba(166,123,91,0.4); line-height: 1;
-      min-width: 32px;
+      font-size: 1.4rem; color: rgba(166,123,91,0.4);
+      min-width: 26px;
     }
     .chapter-item.active .chapter-item-num { color: var(--gold); }
-
     .chapter-item-info { flex: 1; min-width: 0; }
     .chapter-item-title {
       font-size: 0.82rem; color: var(--cream-dim);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      transition: color 0.2s;
     }
-    .chapter-item:hover .chapter-item-title,
-    .chapter-item.active .chapter-item-title { color: var(--cream); }
-    .chapter-item-status {
-      font-size: 0.68rem; color: rgba(166,123,91,0.6);
-      margin-top: 0.15rem;
-    }
-    .chapter-item.active .chapter-item-status { color: var(--gold); opacity: 0.7; }
+    .chapter-item.active .chapter-item-title { color: var(--cream); font-weight: 500; }
+    .chapter-item-status { font-size: 0.68rem; color: rgba(166,123,91,0.6); }
 
-    .read-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--gold); flex-shrink: 0;
-      opacity: 0; transition: opacity 0.2s;
-    }
-    .chapter-item.read .read-dot { opacity: 1; }
-
-    /* ── PDF Area ── */
+    /* PDF Area */
     .pdf-area {
-      flex: 1; position: relative; overflow: hidden;
+      flex: 1; position: relative; overflow: hidden; background: #2A1A0F;
     }
+    #pdfFrame { width: 100%; height: 100%; border: none; }
 
-    .pdf-loading {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1.5rem;
-      z-index: 10;
-    }
-    .loading-cup {
-      font-size: 3rem; animation: float 2s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    .loading-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem; color: var(--cream-dim); font-style: italic;
-    }
-    .loading-dots {
-      display: flex; gap: 6px;
-    }
-    .loading-dots span {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--gold); opacity: 0.3;
-      animation: dotPulse 1.2s ease-in-out infinite;
-    }
-    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes dotPulse {
-      0%, 100% { opacity: 0.3; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.3); }
-    }
-
-    #pdfFrame {
-      width: 100%; height: 100%;
-      border: none; display: none;
-    }
-
-    /* ── Bottom Nav ── */
+    /* Bottom Nav */
     .bottombar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-      height: 70px;
-      background: rgba(30,18,8,0.95);
-      backdrop-filter: blur(16px);
+      height: 65px; background: rgba(30,18,8,0.96);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      gap: 1rem; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.5rem;
     }
 
-    .nav-chapter-btn {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.65rem 1.4rem;
-      background: rgba(166,123,91,0.1);
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: rgba(166,123,91,0.12);
       border: 1px solid var(--border);
-      border-radius: 30px; color: var(--cream-dim);
-      font-size: 0.82rem; font-weight: 400;
-      cursor: pointer; transition: var(--transition);
-      text-decoration: none; white-space: nowrap;
+      border-radius: 9999px; color: var(--cream);
+      font-size: 0.82rem; cursor: pointer;
+      transition: var(--transition); text-decoration: none;
     }
-    .nav-chapter-btn:hover:not(:disabled) {
-      background: rgba(201,161,74,0.15);
-      border-color: rgba(201,161,74,0.4);
-      color: var(--cream);
+    .nav-btn:hover:not(:disabled) {
+      background: var(--gold); color: #1A0D06; border-color: var(--gold);
     }
-    .nav-chapter-btn:disabled {
-      opacity: 0.3; cursor: not-allowed;
-    }
-    .nav-chapter-btn.primary {
-      background: linear-gradient(135deg, var(--brown), #6F4E37);
-      border-color: transparent; color: var(--cream);
-      font-weight: 500;
-      box-shadow: 0 6px 20px rgba(45,27,14,0.3);
-    }
-    .nav-chapter-btn.primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, var(--gold), #B8860B);
-      box-shadow: 0 10px 30px rgba(201,161,74,0.3);
-      transform: translateY(-1px);
-    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .bottombar-center {
-      display: flex; align-items: center; gap: 0.75rem;
-      flex: 1; justify-content: center; max-width: 400px;
-    }
-    .chapter-dots {
-      display: flex; gap: 6px; align-items: center;
-    }
-    .chapter-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: rgba(166,123,91,0.3);
-      transition: var(--transition); cursor: pointer;
-    }
-    .chapter-dot.active {
-      background: var(--gold); transform: scale(1.3);
-    }
-    .chapter-dot.read {
-      background: rgba(201,161,74,0.5);
-    }
-    .chapter-dot:hover { background: var(--brown); }
-
-    /* ── Toast Notification ── */
     .toast {
-      position: fixed; bottom: 90px; left: 50%;
+      position: fixed; bottom: 80px; left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--cream); font-size: 0.85rem;
-      padding: 0.6rem 1.25rem; border-radius: 30px;
-      opacity: 0; transition: all 0.3s ease;
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--cream); font-size: 0.85rem; padding: 0.6rem 1.4rem;
+      border-radius: 30px; opacity: 0; transition: all 0.3s ease;
       pointer-events: none; z-index: 200;
-      white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1; transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ── Toggle Panel Button ── */
-    .toggle-panel {
-      position: fixed; left: 260px; top: 50%;
-      transform: translateY(-50%);
-      z-index: 101; transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
-    }
-    .toggle-panel.collapsed { left: 0; }
-    .toggle-panel-btn {
-      width: 20px; height: 48px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-left: none;
-      border-radius: 0 8px 8px 0;
-      cursor: pointer; color: var(--cream-dim);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.7rem; transition: var(--transition);
-    }
-    .toggle-panel-btn:hover { color: var(--gold); }
-
-    /* ── Responsive ── */
     @media (max-width: 768px) {
       .side-panel { display: none; }
-      .toggle-panel { display: none; }
-      .topbar { padding: 0 1rem; gap: 0.75rem; }
       .chapter-info-title { display: none; }
-      .bottombar { padding: 0 1rem; gap: 0.5rem; }
-      .nav-chapter-btn { padding: 0.6rem 1rem; font-size: 0.78rem; }
+      .btn-switch-reader span:last-child { display: none; }
     }
   </style>
+  <!-- Theme Init (Prevent FOUC) -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('ak_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- ── Top Bar ── -->
+  <!-- Top Bar -->
   <div class="topbar">
     <a href="index.html" class="btn-back">
-      ← Kembali
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      <span>Beranda</span>
     </a>
     <div class="topbar-divider"></div>
     <div class="topbar-brand">
-      <span>☕</span>
       <span>Aroma Kopi</span>
     </div>
     <div class="topbar-divider"></div>
+
     <div class="chapter-info">
-      <div class="chapter-info-label" id="chapterLabel">Memuat...</div>
-      <div class="chapter-info-title" id="chapterTitle">—</div>
+      <div class="chapter-info-label" id="chapterLabel">Bab 01</div>
+      <div class="chapter-info-title" id="chapterTitle">Memuat...</div>
     </div>
+
+    <!-- Direct Switch to Web Reader -->
+    <a href="baca.html" class="btn-switch-reader" id="btnSwitchWebReader" title="Baca dengan mode responsif nyaman di ponsel">
+      <span>Mode Teks Nyaman</span>
+      <span>→</span>
+    </a>
+
     <div class="topbar-actions">
-      <button class="icon-btn" id="bookmarkBtn" onclick="toggleBookmark()">
-        🔖
-        <span class="tooltip">Bookmark</span>
+      <button class="icon-btn" onclick="downloadPdf()" title="Unduh Dokumen PDF Bab Ini" aria-label="Unduh PDF">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
       </button>
-      <button class="icon-btn" onclick="downloadPdf()">
-        ⬇
-        <span class="tooltip">Download PDF</span>
-      </button>
-      <button class="icon-btn" onclick="toggleFullscreen()">
-        ⛶
-        <span class="tooltip">Fullscreen</span>
+      <button class="icon-btn" onclick="toggleSidebar()" title="Daftar Bab" aria-label="Daftar Bab">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
     </div>
   </div>
 
-  <!-- Reading Progress -->
-  <div class="reading-progress">
-    <div class="reading-progress-fill" id="readingProgress"></div>
-  </div>
-
-  <!-- ── Main ── -->
-  <div class="main" id="mainLayout">
-
+  <!-- Main Body -->
+  <div class="main">
     <!-- Side Panel -->
     <div class="side-panel" id="sidePanel">
       <div class="side-panel-header">
-        <h3>Daftar Bab</h3>
-        <p>Klik untuk berpindah bab</p>
+        <h3>Daftar Bab (PDF)</h3>
+        <p>18 Bab Tersedia untuk dibaca</p>
       </div>
       <div class="chapter-list" id="chapterList"></div>
     </div>
 
     <!-- PDF Area -->
     <div class="pdf-area">
-      <div class="pdf-loading" id="pdfLoading">
-        <div class="loading-cup">☕</div>
-        <div class="loading-text">Menyeduh halaman...</div>
-        <div class="loading-dots">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-      <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+      <iframe id="pdfFrame" title="PDF Reader"></iframe>
     </div>
-
   </div>
 
-  <!-- Toggle Panel Button -->
-  <div class="toggle-panel" id="togglePanel">
-    <button class="toggle-panel-btn" onclick="toggleSidePanel()" id="togglePanelBtn">◀</button>
-  </div>
-
-  <!-- ── Bottom Nav ── -->
+  <!-- Bottom Bar -->
   <div class="bottombar">
-    <button class="nav-chapter-btn" id="prevBtn" onclick="goToChapter(currentChapter - 1)" disabled>
+    <button class="nav-btn" id="prevBtn" onclick="goToChapter(currentChapter - 1)" disabled>
       ← Bab Sebelumnya
     </button>
-    <div class="bottombar-center">
-      <div class="chapter-dots" id="chapterDots"></div>
-    </div>
-    <button class="nav-chapter-btn primary" id="nextBtn" onclick="goToChapter(currentChapter + 1)">
+    <span style="font-size:0.85rem; color:var(--cream-dim);" id="centerIndicator">Bab 1 dari 17</span>
+    <button class="nav-btn" id="nextBtn" onclick="goToChapter(currentChapter + 1)">
       Bab Selanjutnya →
     </button>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
+  <!-- Chapter Data Script -->
+  <script src="assets/js/chapters-data.js"></script>
   <script>
-    // ── Chapter Data (Updated: 20 Chapters, Bab 1-10 Available, Bab 11-20 Locked) ──
-    const CHAPTERS = [
-      { num: 1, title: "Awal dari Rasa", file: "drafts/aroma_kopi_rasa_kenangan_bab1.pdf", available: true },
-      { num: 2, title: "Kenangan yang Mengendap", file: "drafts/aroma_kopi_rasa_kenangan_bab2.pdf", available: true },
-      { num: 3, title: "Rasa yang Belum Bernama", file: "drafts/aroma_kopi_rasa_kenangan_bab3.pdf", available: true },
-      { num: 4, title: "Minggu Yang Tak Direncakan", file: "drafts/aroma_kopi_rasa_kenangan_bab4.pdf", available: true },
-      { num: 5, title: "Rasa Yang Mulai Tumbuh", file: "drafts/aroma_kopi_rasa_kenangan_bab5.pdf", available: true },
-      { num: 6, title: "Menanti Hari Yang Dijanjikan", file: "drafts/aroma_kopi_rasa_kenangan_bab6.pdf", available: true },
-      { num: 7, title: "Langkah Demi Langkah", file: "drafts/aroma_kopi_rasa_kenangan_bab7.pdf", available: true },
-      { num: 8, title: "Salah Paham", file: "drafts/aroma_kopi_rasa_kenangan_bab8.pdf", available: true },
-      { num: 9, title: "Tiga Hari Tanpa Nama", file: "drafts/aroma_kopi_rasa_kenangan_bab9.pdf", available: true },
-      { num: 10, title: "Di Antara Rintik dan Dekap", file: "drafts/aroma_kopi_rasa_kenangan_bab10.pdf", available: true },
-      { num: 11, title: "Riak-riak Kecil", file: "drafts/aroma_kopi_rasa_kenangan_bab11.pdf", available: true },
-      { num: 12, title: "Secangkir Kenangan di Kala Hujan", file: "drafts/aroma_kopi_rasa_kenangan_bab12.pdf", available: true },
-      { num: 13, title: "Hal-Hal yang Tak Terucap", file: "drafts/aroma_kopi_rasa_kenangan_bab13.pdf", available: true },
-      { num: 14, title: "Sebelum Berangkat", file: "drafts/aroma_kopi_rasa_kenangan_bab14.pdf", available: true },
-      { num: 15, title: "Seekor Kucing dan Dua Wanita", file: "drafts/aroma_kopi_rasa_kenangan_bab15.pdf", available: true },
-      { num: 16, title: "Dalam Setiap Kata Selamat Tinggal", file: "drafts/aroma_kopi_rasa_kenangan_bab16.pdf", available: true },
-      { num: 17, title: "Sebelum Semuanya Berantakan", file: "drafts/aroma_kopi_rasa_kenangan_bab17.pdf", available: true },
-      { num: 18, title: "Retak dari Dalam", file: "drafts/aroma_kopi_rasa_kenangan_bab18.pdf", available: true },
-      { num: 19, title: "Memilih untuk Percaya", file: "drafts/aroma_kopi_rasa_kenangan_bab19.pdf", available: false },
-      { num: 20, title: "Aroma yang Tersisa", file: "drafts/aroma_kopi_rasa_kenangan_bab20.pdf", available: false }
-    ];
-
-    // ── State ─────────────────────────────────────────────────
     let currentChapter = 1;
     let sidePanelOpen = true;
-    let readChapters = JSON.parse(localStorage.getItem('ak_read') || '[]');
-    let bookmarks    = JSON.parse(localStorage.getItem('ak_bookmarks') || '[]');
 
-    // ── Init ─────────────────────────────────────────────────
     window.addEventListener('DOMContentLoaded', () => {
-      // Get chapter from URL param
       const params = new URLSearchParams(window.location.search);
-      const fileParam = params.get('file');
-      const chapParam = parseInt(params.get('bab'));
-
-      if (chapParam && CHAPTERS.find(c => c.num === chapParam)) {
-        currentChapter = chapParam;
-      } else if (fileParam) {
-        const match = fileParam.match(/bab(\d+)/i);
-        if (match) currentChapter = parseInt(match[1]);
+      const b = parseInt(params.get('bab'));
+      if (b && !isNaN(b)) {
+        currentChapter = b;
       }
-
-      buildChapterList();
-      buildDots();
-      loadChapter(currentChapter, false);
+      buildList();
+      loadChapter(currentChapter);
     });
 
-    // ── Build UI ──────────────────────────────────────────────
-    function buildChapterList() {
+    function buildList() {
       const list = document.getElementById('chapterList');
       list.innerHTML = '';
-      CHAPTERS.forEach(ch => {
-        const isRead = readChapters.includes(ch.num);
-        const isActive = ch.num === currentChapter;
+      NOVEL_CHAPTERS.forEach(ch => {
         const div = document.createElement('div');
-        div.className = `chapter-item ${isActive ? 'active' : ''} ${!ch.available ? 'locked' : ''} ${isRead ? 'read' : ''}`;
-        div.dataset.num = ch.num;
+        div.className = `chapter-item ${ch.num === currentChapter ? 'active' : ''} ${!ch.available ? 'locked' : ''}`;
         div.innerHTML = `
-          <span class="chapter-item-num">${String(ch.num).padStart(2,'0')}</span>
+          <span class="chapter-item-num">${String(ch.num).padStart(2, '0')}</span>
           <div class="chapter-item-info">
             <div class="chapter-item-title">${ch.title}</div>
-            <div class="chapter-item-status">${ch.available ? (isRead ? '✓ Sudah dibaca' : 'Tersedia') : '🔒 Belum tersedia'}</div>
+            <div class="chapter-item-status">${ch.available ? 'Tersedia PDF' : 'Segera Hadir'}</div>
           </div>
-          <span class="read-dot"></span>
         `;
         if (ch.available) {
-          div.addEventListener('click', () => goToChapter(ch.num));
+          div.addEventListener('click', () => loadChapter(ch.num));
         }
         list.appendChild(div);
       });
     }
 
-    function buildDots() {
-      const container = document.getElementById('chapterDots');
-      container.innerHTML = '';
-      CHAPTERS.forEach(ch => {
-        const dot = document.createElement('div');
-        dot.className = `chapter-dot ${ch.num === currentChapter ? 'active' : ''} ${readChapters.includes(ch.num) ? 'read' : ''}`;
-        dot.title = `Bab ${ch.num}: ${ch.title}`;
-        if (ch.available) dot.addEventListener('click', () => goToChapter(ch.num));
-        container.appendChild(dot);
-      });
-    }
-
-    // ── Load Chapter ─────────────────────────────────────────
-    function loadChapter(num, animate = true) {
-      const ch = CHAPTERS.find(c => c.num === num);
-      if (!ch) return;
-      if (!ch.available) {
-        showToast(`Bab ${num} belum tersedia — sabar ya! ☕`);
+    function loadChapter(num) {
+      const ch = NOVEL_CHAPTERS.find(c => c.num === num);
+      if (!ch || !ch.available) {
+        showToast('Bab belum tersedia');
         return;
       }
 
       currentChapter = num;
 
-      // Update URL without reload
       const url = new URL(window.location);
       url.searchParams.set('bab', num);
       window.history.pushState({}, '', url);
 
-      // Update header info
-      document.getElementById('chapterLabel').textContent = `Bab ${String(num).padStart(2,'0')}`;
+      document.getElementById('chapterLabel').textContent = `Bab ${String(num).padStart(2, '0')}`;
       document.getElementById('chapterTitle').textContent = ch.title;
-      document.title = `Bab ${num}: ${ch.title} — Aroma Kopi`;
+      document.getElementById('centerIndicator').textContent = `Bab ${num} dari ${NOVEL_INFO.totalChaptersAvailable || 18}`;
+      document.title = `Bab ${num}: ${ch.title}, PDF Aroma Kopi`;
 
-      // Update bookmark btn
-      document.getElementById('bookmarkBtn').dataset.bookmarked =
-        bookmarks.includes(num) ? 'true' : 'false';
+      document.getElementById('btnSwitchWebReader').href = `baca.html?bab=${num}`;
+      document.getElementById('pdfFrame').src = `${ch.pdfFile}#view=FitH&toolbar=1`;
 
-      // Show loading
-      const loading = document.getElementById('pdfLoading');
-      const frame   = document.getElementById('pdfFrame');
-      if (animate) {
-        frame.style.display = 'none';
-        loading.style.display = 'flex';
-      }
+      const prevCh = NOVEL_CHAPTERS.find(c => c.num === num - 1);
+      const nextCh = NOVEL_CHAPTERS.find(c => c.num === num + 1);
 
-      // Load PDF
-      frame.src = ch.file + '#view=FitH&toolbar=1&navpanes=0&scrollbar=1';
-      frame.onload = () => {
-        loading.style.display = 'none';
-        frame.style.display = 'block';
-        markAsRead(num);
-        // Animate reading progress
-        animateReadingProgress();
-      };
+      document.getElementById('prevBtn').disabled = !prevCh || !prevCh.available;
+      document.getElementById('nextBtn').disabled = !nextCh || !nextCh.available;
 
-      // Update nav buttons
-      updateNavButtons();
-      buildChapterList();
-      buildDots();
+      buildList();
     }
 
     function goToChapter(num) {
-      const ch = CHAPTERS.find(c => c.num === num);
-      if (!ch) return;
-      if (!ch.available) {
-        showToast(`Bab ${num} belum tersedia — sabar ya! ☕`);
-        return;
-      }
       loadChapter(num);
     }
 
-    // ── Nav Buttons ───────────────────────────────────────────
-    function updateNavButtons() {
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-
-      const prevCh = CHAPTERS.find(c => c.num === currentChapter - 1);
-      const nextCh = CHAPTERS.find(c => c.num === currentChapter + 1);
-
-      // Prev
-      if (prevCh && prevCh.available) {
-        prevBtn.disabled = false;
-        prevBtn.textContent = `← Bab ${prevCh.num}`;
-        prevBtn.onclick = () => goToChapter(prevCh.num);
-      } else if (prevCh && !prevCh.available) {
-        prevBtn.disabled = false;
-        prevBtn.textContent = `← Bab ${prevCh.num} (Segera)`;
-        prevBtn.onclick = () => showToast(`Bab ${prevCh.num} belum tersedia — sabar ya! ☕`);
-        prevBtn.className = 'nav-chapter-btn';
-      } else {
-        prevBtn.disabled = true;
-        prevBtn.textContent = `← Bab Sebelumnya`;
-      }
-
-      // Next
-      if (nextCh && nextCh.available) {
-        nextBtn.disabled = false;
-        nextBtn.textContent = `Bab ${nextCh.num} →`;
-        nextBtn.className = 'nav-chapter-btn primary';
-        nextBtn.onclick = () => goToChapter(nextCh.num);
-      } else if (nextCh && !nextCh.available) {
-        nextBtn.disabled = false;
-        nextBtn.textContent = `Bab ${nextCh.num} (Segera) →`;
-        nextBtn.className = 'nav-chapter-btn';
-        nextBtn.onclick = () => showToast(`Bab ${nextCh.num} belum tersedia — sabar ya! ☕`);
-      } else {
-        nextBtn.disabled = true;
-        nextBtn.textContent = `Selesai 🎉`;
-        nextBtn.className = 'nav-chapter-btn';
-      }
-    }
-
-    // ── Reading Progress ──────────────────────────────────────
-    function animateReadingProgress() {
-      const available = CHAPTERS.filter(c => c.available).length;
-      const pct = (currentChapter / available) * 100;
-      const bar = document.getElementById('readingProgress');
-      bar.style.width = '0%';
-      setTimeout(() => bar.style.width = Math.min(pct, 100) + '%', 200);
-    }
-
-    // ── Read Tracking ─────────────────────────────────────────
-    function markAsRead(num) {
-      if (!readChapters.includes(num)) {
-        readChapters.push(num);
-        localStorage.setItem('ak_read', JSON.stringify(readChapters));
-        const times = JSON.parse(localStorage.getItem('ak_read_times') || '{}');
-        times[num] = new Date().toISOString();
-        localStorage.setItem('ak_read_times', JSON.stringify(times));
-      }
-    }
-
-    // ── Bookmark ──────────────────────────────────────────────
-    function toggleBookmark() {
-      const btn = document.getElementById('bookmarkBtn');
-      const idx = bookmarks.indexOf(currentChapter);
-      if (idx === -1) {
-        bookmarks.push(currentChapter);
-        btn.dataset.bookmarked = 'true';
-        showToast('🔖 Bab ini di-bookmark!');
-      } else {
-        bookmarks.splice(idx, 1);
-        btn.dataset.bookmarked = 'false';
-        showToast('Bookmark dihapus');
-      }
-      localStorage.setItem('ak_bookmarks', JSON.stringify(bookmarks));
-    }
-
-    // ── Side Panel ────────────────────────────────────────────
-    function toggleSidePanel() {
+    function toggleSidebar() {
       sidePanelOpen = !sidePanelOpen;
-      const panel       = document.getElementById('sidePanel');
-      const toggleWrap  = document.getElementById('togglePanel');
-      const toggleBtn   = document.getElementById('togglePanelBtn');
-      panel.classList.toggle('collapsed', !sidePanelOpen);
-      toggleWrap.classList.toggle('collapsed', !sidePanelOpen);
-      toggleBtn.textContent = sidePanelOpen ? '◀' : '▶';
+      document.getElementById('sidePanel').classList.toggle('collapsed', !sidePanelOpen);
     }
 
-    // ── Download ──────────────────────────────────────────────
     function downloadPdf() {
-      const ch = CHAPTERS.find(c => c.num === currentChapter);
-      if (!ch || !ch.available || !ch.file) {
-        showToast('Bab ini belum tersedia untuk diunduh');
-        return;
-      }
+      const ch = NOVEL_CHAPTERS.find(c => c.num === currentChapter);
+      if (!ch || !ch.pdfFile) return;
       const a = document.createElement('a');
-      a.href = ch.file;
-      a.download = `Aroma_Kopi_Bab${ch.num}_${ch.title.replace(/\s+/g,'_')}.pdf`;
+      a.href = ch.pdfFile;
+      a.download = `Aroma_Kopi_Bab_${ch.num}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast('⬇ Mengunduh PDF...');
+      showToast('Mengunduh PDF...');
     }
 
-    // ── Fullscreen ────────────────────────────────────────────
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen();
-      }
-    }
-
-    // ── Toast ─────────────────────────────────────────────────
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2800);
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    // ── Keyboard Shortcuts ────────────────────────────────────
     document.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goToChapter(currentChapter + 1);
-      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goToChapter(currentChapter - 1);
-      if (e.key === 'b' || e.key === 'B') toggleBookmark();
-      if (e.key === 'F11') { e.preventDefault(); toggleFullscreen(); }
-      if ((e.ctrlKey || e.metaKey) && e.key === 'd') { e.preventDefault(); downloadPdf(); }
+      if (e.key === 'ArrowRight') goToChapter(currentChapter + 1);
+      if (e.key === 'ArrowLeft') goToChapter(currentChapter - 1);
     });
   </script>
 </body>
