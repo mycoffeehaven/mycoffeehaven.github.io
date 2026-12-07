@@ -247,11 +247,14 @@ body.dark-mode .navbar {
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-brand .brand-icon {
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--coffee-700), var(--coffee-800));
   display: flex;
@@ -267,6 +270,7 @@ body.dark-mode .navbar {
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -311,11 +315,13 @@ body.dark-mode .navbar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .theme-toggle-btn {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid var(--border-soft);
   background: var(--bg-surface);
@@ -343,6 +349,8 @@ body.dark-mode .navbar {
   border-radius: var(--radius-full);
   box-shadow: 0 4px 14px rgba(44, 24, 12, 0.25);
   transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-nav-read:hover {
@@ -703,11 +711,11 @@ body.dark-mode .navbar {
    RESUME READING BANNER (LOCALSTORAGE SMART BANNER)
    ========================================================================== */
 .resume-banner {
-  background: linear-gradient(90deg, #2E190E, #462816);
+  background: linear-gradient(95deg, #27150B 0%, #3E2313 100%);
   color: #FAF5EE;
-  padding: 1.1rem 0;
+  padding: 0.9rem 0;
   border-bottom: 1px solid var(--border-gold);
-  margin-top: 72px; /* Clears fixed navbar so it is never obscured */
+  margin-top: var(--navbar-height, 74px); /* Clears fixed navbar so it is never obscured */
   position: relative;
   z-index: 990;
   display: none;
@@ -718,22 +726,24 @@ body.dark-mode .navbar {
 }
 
 body.has-resume-banner .hero {
-  padding-top: 5rem;
+  padding-top: 4.5rem;
 }
 
 .resume-actions-wrap {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  flex-shrink: 0;
 }
 
 .btn-dismiss-resume {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid rgba(250, 245, 238, 0.25);
-  background: rgba(0, 0, 0, 0.2);
-  color: #FAF5EE;
+  border: 1px solid rgba(250, 245, 238, 0.22);
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(250, 245, 238, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -744,56 +754,71 @@ body.has-resume-banner .hero {
 .btn-dismiss-resume:hover {
   background: rgba(0, 0, 0, 0.45);
   border-color: rgba(250, 245, 238, 0.5);
+  color: #FAF5EE;
 }
 
 .resume-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
+  position: relative;
 }
 
 .resume-info {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .resume-tag-pill {
-  padding: 0.35rem 0.85rem;
-  background: rgba(197, 154, 69, 0.2);
+  padding: 0.3rem 0.75rem;
+  background: rgba(197, 154, 69, 0.18);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-gold-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.resume-text {
+  min-width: 0;
 }
 
 .resume-text h4 {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--accent-gold-light);
+  line-height: 1.35;
+  margin-bottom: 0.15rem;
 }
 
 .resume-text p {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: rgba(250, 245, 238, 0.75);
+  line-height: 1.45;
+  margin: 0;
 }
 
 .btn-resume {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.5rem;
+  gap: 0.45rem;
+  padding: 0.55rem 1.25rem;
   background: var(--accent-gold);
-  color: #1A0D06;
-  font-size: 0.85rem;
+  color: #1A0D06 !important;
+  font-size: 0.84rem;
   font-weight: 600;
   border-radius: var(--radius-full);
   transition: var(--transition);
+  white-space: nowrap;
 }
 
 .btn-resume:hover {
@@ -2906,11 +2931,57 @@ body.drawer-locked {
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 0.7rem 0;
+  }
+  .navbar.scrolled {
+    padding: 0.6rem 0;
+  }
+  .nav-content {
+    gap: 0.5rem;
+  }
+  .nav-brand {
+    gap: 0.5rem;
+  }
+  .nav-brand .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .nav-brand .brand-name {
+    font-size: 1.15rem;
+  }
   .nav-links {
     display: none;
   }
+  .nav-actions {
+    gap: 0.45rem;
+  }
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .btn-nav-read {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+  }
   .mobile-menu-btn {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .hero {
+    padding: 6.25rem 0 4rem;
+    min-height: auto;
+  }
+  body.has-resume-banner .hero {
+    padding-top: 2.75rem;
+  }
+  .hero-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    padding: 0.35rem 0.85rem;
   }
   .timeline-wrap::before {
     left: 20px;
@@ -2944,14 +3015,46 @@ body.drawer-locked {
     justify-content: flex-end;
   }
   .floating-read-pill {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.85rem;
+    display: none;
   }
   .resume-banner {
-    margin-top: 64px;
+    margin-top: var(--navbar-height, 61px);
     padding: 0.85rem 0;
+  }
+  .resume-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .resume-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-right: 2.5rem;
+  }
+  .resume-tag-pill {
+    font-size: 0.65rem;
+    padding: 0.22rem 0.65rem;
+  }
+  .resume-text h4 {
+    font-size: 0.92rem;
+  }
+  .resume-text p {
+    font-size: 0.78rem;
+  }
+  .resume-actions-wrap {
+    width: 100%;
+  }
+  .btn-resume {
+    padding: 0.5rem 1.15rem;
+    font-size: 0.82rem;
+  }
+  .btn-dismiss-resume {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
   }
   .guestbook-carousel-container {
     gap: 0.5rem;
@@ -2967,6 +3070,19 @@ body.drawer-locked {
 }
 
 @media (max-width: 480px) {
+  .btn-nav-read {
+    display: none;
+  }
+  .nav-brand .brand-name {
+    font-size: 1.1rem;
+  }
+  .hero-title {
+    font-size: 2.35rem;
+  }
+  .hero-desc {
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
   .chapter-preview-card {
     grid-template-columns: 1fr;
   }

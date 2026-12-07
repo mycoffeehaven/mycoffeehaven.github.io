@@ -104,6 +104,14 @@
   }
 
   function initNavbarScroll() {
+    const syncNavbarHeight = () => {
+      if (els.navbar) {
+        document.documentElement.style.setProperty('--navbar-height', `${els.navbar.offsetHeight}px`);
+      }
+    };
+    syncNavbarHeight();
+    window.addEventListener('resize', syncNavbarHeight);
+
     window.addEventListener('scroll', () => {
       if (els.navbar) {
         els.navbar.classList.toggle('scrolled', window.scrollY > 40);
@@ -151,11 +159,15 @@
     if (!chapter || !chapter.available) return;
 
     if (els.resumeBanner && els.resumeTextTitle && els.resumeTextSub && els.btnResumeReading) {
-      els.resumeTextTitle.textContent = `Lanjutkan Membaca: Bab ${chapter.num}, ${chapter.title}`;
-      els.resumeTextSub.textContent = `Terakhir kali kamu membaca novel ini sampai di bab ini. Klik tombol untuk langsung melanjutkan.`;
+      els.resumeTextTitle.textContent = `Bab ${chapter.num} · ${chapter.title}`;
+      els.resumeTextSub.textContent = `Lanjutkan dari bab terakhir yang kamu baca.`;
       els.btnResumeReading.href = `baca.html?bab=${chapter.num}`;
       els.resumeBanner.classList.add('active');
       document.body.classList.add('has-resume-banner');
+
+      if (els.navbar) {
+        document.documentElement.style.setProperty('--navbar-height', `${els.navbar.offsetHeight}px`);
+      }
 
       const btnDismiss = document.getElementById('btnDismissResume');
       if (btnDismiss) {
@@ -164,6 +176,14 @@
           document.body.classList.remove('has-resume-banner');
           sessionStorage.setItem('ak_dismiss_resume', '1');
         });
+      }
+    }
+
+    if (els.mobileDrawer) {
+      const mobileCta = els.mobileDrawer.querySelector('.btn-primary-hero');
+      if (mobileCta) {
+        mobileCta.href = `baca.html?bab=${chapter.num}`;
+        mobileCta.innerHTML = `<span>Lanjut Bab ${chapter.num}</span><span>→</span>`;
       }
     }
 

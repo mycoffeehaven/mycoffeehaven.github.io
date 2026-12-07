@@ -149,16 +149,34 @@
       return;
     }
 
-    const html = paragraphs.map((p) => {
-      const trimmed = p.trim();
-      const isDialogue = trimmed.startsWith('“') || trimmed.startsWith('"') || trimmed.startsWith('-');
-      const isSceneBreak = trimmed === '***' || trimmed === '---' || trimmed === '* * *';
-
-      if (isSceneBreak) {
-        return `<div class="scene-break">◆ ◆ ◆</div>`;
+    const html = paragraphs.map((item) => {
+      if (typeof item === 'string') {
+        const trimmed = item.trim();
+        const isSceneBreak = trimmed === '***' || trimmed === '---' || trimmed === '* * *';
+        if (isSceneBreak) {
+          return `<div class="scene-break">◆ ◆ ◆</div>`;
+        }
+        return `<p>${trimmed}</p>`;
       }
 
-      return `<p class="${isDialogue ? 'dialogue' : ''}">${trimmed}</p>`;
+      if (item && typeof item === 'object') {
+        switch (item.type) {
+          case 'break':
+            return `<div class="scene-break">◆ ◆ ◆</div>`;
+          case 'pov':
+            return `<div class="pov-heading">${item.html || ''}</div>`;
+          case 'center':
+            return `<div class="center-line">${item.html || ''}</div>`;
+          case 'subheading':
+            return `<div class="sub-heading">${item.html || ''}</div>`;
+          case 'quote':
+            return `<p class="quote-indent">${item.html || ''}</p>`;
+          default:
+            return `<p>${item.html || ''}</p>`;
+        }
+      }
+
+      return '';
     }).join('\n');
 
     els.novelContent.innerHTML = html;

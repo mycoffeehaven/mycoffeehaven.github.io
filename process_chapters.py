@@ -1,7 +1,7 @@
 import os
-import glob
 import re
 import json
+import html
 from pypdf import PdfReader
 
 # Chapter meta definition
@@ -148,55 +148,271 @@ METADATA = [
     }
 ]
 
-def clean_paragraphs(pdf_path):
-    reader = PdfReader(pdf_path)
-    all_lines = []
-    for page in reader.pages:
-        txt = page.extract_text() or ''
-        for line in txt.splitlines():
-            all_lines.append(line.rstrip())
 
-    paragraphs = []
-    current_para = []
-    header_passed = False
+def style_from_font(base_font):
+    """Return (bold, italic) flags parsed from a PDF font name."""
+    bf_low = base_font.lower()
+    bold = 'bold' in bf_low
+    italic = 'italic' in bf_low or 'oblique' in bf_low
+    return bold, italic
 
-    for line in all_lines:
-        trimmed = line.strip()
-        if not trimmed:
-            if current_para:
-                paragraphs.append(' '.join(current_para))
-                current_para = []
+
+def render_inline_parts(parts):
+    """Build inline HTML preserving bold/italic spans without trailing spaces inside tags."""
+    runs = []
+    for _x, bf, txt in parts:
+        if not txt:
             continue
-
-        # Skip leading Bab X or POV header lines
-        if not header_passed:
-            lower = trimmed.lower()
-            if (lower.startswith('bab ') or lower.startswith('pov ') or lower.startswith('bagian ')) and len(trimmed) < 40:
-                continue
-            else:
-                header_passed = True
-
-        # Dialogue quote start indicates new paragraph if current para ends with punctuation
-        starts_dialogue = trimmed[0] in ['\u201c', '\"', '\u2014', '-']
-        ends_sentence = current_para and current_para[-1][-1] in ['.', '!', '?', '\u201d', '\"', ':', ';']
-
-        if current_para and starts_dialogue and ends_sentence:
-            paragraphs.append(' '.join(current_para))
-            current_para = [trimmed]
+        b, it = style_from_font(bf)
+        if txt.strip() == '':
+            if runs:
+                runs[-1][2] += txt
+            continue
+        if runs and runs[-1][0] == b and runs[-1][1] == it:
+            runs[-1][2] += txt
         else:
-            current_para.append(trimmed)
+            runs.append([b, it, txt])
 
-    if current_para:
-        paragraphs.append(' '.join(current_para))
+    if not runs:
+        return ''
+    runs[0][2] = runs[0][2].lstrip()
+    runs[-1][2] = runs[-1][2].rstrip()
 
-    # Clean typography
-    cleaned = []
-    for p in paragraphs:
-        p_clean = re.sub(r'\s+', ' ', p).strip()
-        p_clean = re.sub(r'(\w+)\s*-\s*(\w+)', r'\1-\2', p_clean)
-        if p_clean:
-            cleaned.append(p_clean)
-    return cleaned
+    out = []
+    for b, it, txt in runs:
+        if not txt:
+            continue
+        lead_len = len(txt) - len(txt.lstrip())
+        trail_len = len(txt) - len(txt.rstrip())
+        lead_ws = txt[:lead_len]
+        trail_ws = txt[len(txt) - trail_len:] if trail_len else ''
+        core = txt.strip()
+        if not core:
+            out.append(txt)
+            continue
+        esc = html.escape(core, quote=False)
+        if b and it:
+            wrapped = f'<strong><em>{esc}</em></strong>'
+        elif b:
+            wrapped = f'<strong>{esc}</strong>'
+        elif it:
+            wrapped = f'<em>{esc}</em>'
+        else:
+            wrapped = esc
+        out.append(f'{lead_ws}{wrapped}{trail_ws}')
+
+    res = ''.join(out)
+    res = re.sub(r'[ \t]{2,}', ' ', res).strip()
+    return res
+
+
+def is_subheading_line(ln, is_flush_left):
+    """Detect flush-left bold section headings like 'Hari Pertama' or 'Sore Hari Ketiga'."""
+    plain = ln['plain']
+    return (
+        is_flush_left
+        and ln['all_bold']
+        and len(plain) < 40
+        and ':' not in plain
+        and not plain.startswith(('"', '\u201c'))
+    )
+
+
+def extract_chapter_blocks(pdf_path):
+    """Extract PDF content faithfully using coordinates and font styles."""
+    reader = PdfReader(pdf_path)
+    raw_pages = []
+    all_lines_flat = []
+    dys = []
+
+    for pi, page in enumerate(reader.pages):
+        spans = []
+
+        def vis(text, cm, tm, fd, fs):
+            if not text or text == '\n':
+                return
+            x = float(cm[0] * tm[4] + cm[2] * tm[5] + cm[4])
+            y = float(cm[1] * tm[4] + cm[3] * tm[5] + cm[5])
+            bf = str(fd.get('/BaseFont', '')).split('+')[-1] if fd else ''
+            spans.append((x, y, bf, float(fs), text))
+
+        page.extract_text(visitor_text=vis)
+
+        lines = []
+        for x, y, bf, _fs, txt in spans:
+            if lines and abs(lines[-1]['y'] - y) < 2.5:
+                lines[-1]['parts'].append((x, bf, txt))
+                if txt.strip():
+                    lines[-1]['xmin'] = min(lines[-1]['xmin'], x)
+                    lines[-1]['xmax'] = max(lines[-1]['xmax'], x)
+            else:
+                if txt.strip() == '':
+                    continue
+                lines.append({'y': y, 'xmin': x, 'xmax': x, 'page': pi, 'parts': [(x, bf, txt)]})
+
+        clean_lines = []
+        for ln in lines:
+            plain = re.sub(r'[ \t]+', ' ', ''.join(t for _, _, t in ln['parts'])).strip()
+            if not plain:
+                continue
+            ln['plain'] = plain
+            ln['html'] = render_inline_parts(ln['parts'])
+            non_empty_fonts = [style_from_font(bf) for _, bf, t in ln['parts'] if t.strip()]
+            ln['all_bold'] = bool(non_empty_fonts) and all(b for b, _ in non_empty_fonts)
+            clean_lines.append(ln)
+
+        for i in range(1, len(clean_lines)):
+            dy = clean_lines[i - 1]['y'] - clean_lines[i]['y']
+            if 8 < dy < 40:
+                dys.append(dy)
+
+        raw_pages.append(clean_lines)
+        all_lines_flat.extend(clean_lines)
+
+    if not all_lines_flat:
+        return [], 0, len(reader.pages)
+
+    left_margin = min(ln['xmin'] for ln in all_lines_flat)
+    line_h = min(dys) if dys else 14.0
+    para_dy_thresh = line_h * 1.28
+
+    blocks = []
+    word_count_parts = []
+    current = None
+
+    def flush():
+        nonlocal current
+        if not current:
+            return
+        joined_html = ' '.join(current['lines_html'])
+        joined_html = re.sub(r'([A-Za-zÀ-ÿ])-\s+([a-zà-ÿ])', r'\1-\2', joined_html)
+        joined_html = re.sub(r'</em>(\s+)<em>', r'\1', joined_html)
+        joined_html = re.sub(r'</strong>(\s+)<strong>', r'\1', joined_html)
+        joined_html = re.sub(r'[ \t]{2,}', ' ', joined_html).strip()
+
+        joined_plain = ' '.join(current['lines_plain'])
+        joined_plain = re.sub(r'([A-Za-zÀ-ÿ])-\s+([a-zà-ÿ])', r'\1-\2', joined_plain)
+        joined_plain = re.sub(r'[ \t]{2,}', ' ', joined_plain).strip()
+        word_count_parts.append(joined_plain)
+
+        if current['type'] == 'quote':
+            blocks.append({'type': 'quote', 'html': joined_html})
+        else:
+            blocks.append(joined_html)
+        current = None
+
+    first_line_seen = False
+    for pi, plines in enumerate(raw_pages):
+        for ln in plines:
+            plain = ln['plain']
+            xmin = ln['xmin']
+
+            # Skip chapter title on first line only (header box already displays Bab X: Title)
+            if not first_line_seen:
+                first_line_seen = True
+                if re.match(r'^bab\s+\d+\b', plain, re.I):
+                    continue
+
+            # Scene break (* * *, ***, ---)
+            if re.match(r'^(\*\s*\*\s*\*+|-{3,}|—{3,})$', plain):
+                flush()
+                blocks.append({'type': 'break'})
+                continue
+
+            # Centered line (POV, Bagian, timestamps, section labels)
+            if xmin > left_margin + 45:
+                flush()
+                btype = 'pov' if re.match(r'^(pov\b|bagian\b)', plain, re.I) else 'center'
+                blocks.append({'type': btype, 'html': ln['html']})
+                word_count_parts.append(plain)
+                continue
+
+            is_first_line_indent = xmin >= left_margin + 24
+            is_quote_indent = (left_margin + 8) <= xmin < (left_margin + 24)
+            is_flush_left = xmin < (left_margin + 8)
+            target_type = 'quote' if is_quote_indent else 'p'
+
+            if is_first_line_indent:
+                flush()
+                current = {
+                    'type': 'p',
+                    'lines_html': [ln['html']],
+                    'lines_plain': [plain],
+                    'last_y': ln['y'],
+                    'last_page': pi
+                }
+                continue
+
+            if current is None:
+                if is_subheading_line(ln, is_flush_left):
+                    blocks.append({'type': 'subheading', 'html': ln['html']})
+                    word_count_parts.append(plain)
+                else:
+                    current = {
+                        'type': target_type,
+                        'lines_html': [ln['html']],
+                        'lines_plain': [plain],
+                        'last_y': ln['y'],
+                        'last_page': pi
+                    }
+                continue
+
+            same_page = (pi == current['last_page'])
+            if same_page:
+                dy = current['last_y'] - ln['y']
+                mode_mismatch = (
+                    (is_quote_indent and current['type'] != 'quote')
+                    or (is_flush_left and current['type'] == 'quote')
+                )
+                if dy >= para_dy_thresh or mode_mismatch:
+                    flush()
+                    if is_subheading_line(ln, is_flush_left):
+                        blocks.append({'type': 'subheading', 'html': ln['html']})
+                        word_count_parts.append(plain)
+                    else:
+                        current = {
+                            'type': target_type,
+                            'lines_html': [ln['html']],
+                            'lines_plain': [plain],
+                            'last_y': ln['y'],
+                            'last_page': pi
+                        }
+                else:
+                    current['lines_html'].append(ln['html'])
+                    current['lines_plain'].append(plain)
+                    current['last_y'] = ln['y']
+            else:
+                prev_plain = current['lines_plain'][-1]
+                ends_terminal = bool(re.search(r'[.!?…”"\']$', prev_plain))
+                is_chat_start = bool(re.match(r'^[A-Z][a-zA-Z]+:\s*["“]', plain))
+                mode_mismatch = (
+                    (is_quote_indent and current['type'] != 'quote')
+                    or (is_flush_left and current['type'] == 'quote')
+                )
+                if ends_terminal or is_subheading_line(ln, is_flush_left) or is_chat_start or mode_mismatch:
+                    flush()
+                    if is_subheading_line(ln, is_flush_left):
+                        blocks.append({'type': 'subheading', 'html': ln['html']})
+                        word_count_parts.append(plain)
+                    else:
+                        current = {
+                            'type': target_type,
+                            'lines_html': [ln['html']],
+                            'lines_plain': [plain],
+                            'last_y': ln['y'],
+                            'last_page': pi
+                        }
+                else:
+                    current['lines_html'].append(ln['html'])
+                    current['lines_plain'].append(plain)
+                    current['last_y'] = ln['y']
+                    current['last_page'] = pi
+
+    flush()
+    full_plain = ' '.join(word_count_parts)
+    word_count = len(full_plain.split())
+    return blocks, word_count, len(reader.pages)
+
 
 chapters_output = []
 for meta in METADATA:
@@ -209,12 +425,8 @@ for meta in METADATA:
     pages = 0
 
     if available:
-        paragraphs = clean_paragraphs(pdf_file)
-        full_text = ' '.join(paragraphs)
-        word_count = len(full_text.split())
+        paragraphs, word_count, pages = extract_chapter_blocks(pdf_file)
         read_time = max(2, round(word_count / 180))
-        reader = PdfReader(pdf_file)
-        pages = len(reader.pages)
 
     chapter_data = {
         "num": num,
@@ -231,137 +443,23 @@ for meta in METADATA:
     }
     chapters_output.append(chapter_data)
 
-# Write out to assets/js/chapters-data.js
-output_js = """// Data Bab Novel 'Aroma Kopi, Rasa Kenangan'
-// Single source of truth untuk daftar bab, preview, teks pembaca web, dan profil tokoh
+# Preserve existing NOVEL_INFO header (including subPhotos, extendedBio, etc.) from chapters-data.js
+chapters_js_path = "assets/js/chapters-data.js"
+prefix = None
+if os.path.exists(chapters_js_path):
+    with open(chapters_js_path, "r", encoding="utf-8") as f:
+        existing_js = f.read()
+    marker = "const NOVEL_CHAPTERS = "
+    idx = existing_js.find(marker)
+    if idx != -1:
+        prefix = existing_js[:idx + len(marker)]
 
-const NOVEL_INFO = {
-  title: "Aroma Kopi, Rasa Kenangan",
-  subtitle: "Sebuah Novel Romance Slice of Life",
-  author: "Muhamad Farel Rizky Akbar",
-  authorShort: "Muhamad Farel",
-  email: "mycoffeehaven@gmail.com",
-  location: "Jakarta, Indonesia",
-  totalChaptersPlanned: 20,
-  totalChaptersAvailable: 18,
-  completionPercent: 90,
-  genre: "Romance · Slice of Life · Slow Burn",
-  tagline: "Kadang, yang datang paling pelan justru tinggal paling lama di hati.",
-  synopsis: "Sebuah kafe tua di Cikini. Seorang barista yang menyimpan kenangan enam tahun lalu. Seorang wanita yang belum menyadari siapa sosok di hadapannya. Dan secangkir kopi hangat yang mempertemukan keduanya kembali, perlahan, tanpa tergesa.",
-  timeline: [
-    {
-      year: "2004",
-      title: "Aroma Kopi Menteng",
-      desc: "Masa kecil Arletta di Menteng yang penuh kehangatan aroma kopi seduhan Ayah, sebelum perpisahan dan kehilangan membekaskan luka."
-    },
-    {
-      year: "6 Tahun Lalu",
-      title: "Hujan di Stasiun Cikini",
-      desc: "Seorang bocah bernama Rei membelikan secangkir kopi hangat untuk seorang gadis yang menangis tersedu di peron stasiun. Kenangan itu terpatri selamanya."
-    },
-    {
-      year: "Kini",
-      title: "Bakoel Koffie Cikini",
-      desc: "Rei kini barista handal di bawah bimbingan Pak Jatmiko. Pintu berderit, dan Arletta melangkah masuk memesan latte tanpa gula. Hanya satu yang ingat."
-    },
-    {
-      year: "Perjalanan",
-      title: "Rasa yang Menemukan Jalannya",
-      desc: "Melalui kencan tak terduga, salah paham dengan Kak Sari, rawatan di malam demam, hingga anak kucing kafe, mereka belajar arti saling memiliki."
-    }
-  ],
-  characters: [
-    {
-      id: "rei",
-      name: "Rei",
-      initial: "R",
-      image: "assets/images/characters/rei.jpg",
-      role: "Tokoh Utama",
-      age: "19 Tahun",
-      profession: "Barista di Bakoel Koffie",
-      personality: "Pendiam, Observatif, Tulus, Empatik (INFJ)",
-      color: "#8B5A2B",
-      quote: "Bagi Rei, menyeduh kopi bukan sekadar menuang air panas. Itu cara bicara tanpa perlu banyak kata.",
-      bio: "Pemuda pendiam yang tumbuh besar di balik mesin kopi tua milik Pak Jatmiko. Di balik senyum tipis dan ketenangannya, ia menyimpan rapat satu kenangan tentang hujan di stasiun dan seorang kakak perempuan yang menangis enam tahun silam.",
-      tags: ["Barista Handal", "Penyayang", "Setia", "Peka"]
-    },
-    {
-      id: "arletta",
-      name: "Arletta",
-      initial: "A",
-      image: "assets/images/characters/arletta.jpg",
-      role: "Tokoh Utama",
-      age: "24 Tahun",
-      profession: "Junior Data Analyst & Pekerja Kantoran",
-      personality: "Mandiri, Elegan, Berhati Lembut, Penyuka Kopi",
-      color: "#C59A45",
-      quote: "Ia terbiasa menahan banyak hal sendirian, sampai sebuah cangkir latte hangat membuatnya merasa didengar.",
-      bio: "Wanita karier yang hidupnya tampak rapi dan mandiri di permukaan, namun memendam luka masa kecil sejak kepergian sang ayah. Setiap pagi ia mampir ke Bakoel Koffie untuk secangkir latte panas tanpa gula, tanpa menyadari barista di depannya adalah malaikat kecil masa lalunya.",
-      tags: ["Pekerja Keras", "Pencinta Kopi", "Tangguh", "Gengsian"]
-    },
-    {
-      id: "pak-jatmiko",
-      name: "Pak Jatmiko",
-      initial: "J",
-      image: "assets/images/characters/pak-jatmiko.jpg",
-      role: "Tokoh Pendukung",
-      age: "58 Tahun",
-      profession: "Pemilik Bakoel Koffie Cikini",
-      personality: "Bijak, Humoris, Hangat, Figur Ayah",
-      color: "#4A2E1B",
-      quote: "Kopi itu tidak bisa dipaksa matang buru-buru. Begitu juga hati manusia.",
-      bio: "Pemilik kedai kopi legendaris yang telah menyaksikan ribuan cerita di Cikini. Sosok yang menemukan dan mengangkat Rei, mendidiknya menjadi barista sejati, sekaligus tempat curhat terbaik yang selalu tahu kapan harus memberi dorongan.",
-      tags: ["Mentor Bijak", "Legenda Kopi", "Penuh Nasihat"]
-    },
-    {
-      id: "winda",
-      name: "Winda",
-      initial: "W",
-      image: "assets/images/characters/winda.jpg",
-      role: "Sahabat Dekat",
-      age: "25 Tahun",
-      profession: "Rekan Kerja & Sahabat Arletta",
-      personality: "Ekstrovert, Ceplas-ceplos, Ceria, Sangat Suportif",
-      color: "#D97724",
-      quote: "Letta, kalau cowok itu membuatkan kopi sambil menatapmu seperti itu, itu namanya cinta, bukan sekadar keramahan toko.",
-      bio: "Sahabat terdekat Arletta sejak insiden Stasiun Senen enam tahun lalu. Sosok pendukung yang selalu heboh, suka menggoda Arletta dan Rei, tapi siap menjadi benteng terdepan jika ada orang yang melukai sahabatnya.",
-      tags: ["Sahabat Sejati", "Penyemangat", "Pelindung"]
-    },
-    {
-      id: "kak-sari",
-      name: "Kak Sari",
-      initial: "S",
-      image: "assets/images/characters/kak-sari.jpg",
-      role: "Keluarga",
-      age: "26 Tahun",
-      profession: "Kakak Perempuan Rei",
-      personality: "Modis, Jail, Percaya Diri, Protektif",
-      color: "#A24857",
-      quote: "Adik kecilku ternyata sudah pintar membuat perempuan cemburu sampai mau melabrakku ya?",
-      bio: "Kakak perempuan Rei yang berpenampilan menarik dan suka usil. Kehadirannya di kafe sempat memicu kecemburuan Arletta yang meledak-ledak, yang justru menjadi titik balik di mana Arletta sadar betapa dalamnya ia mencintai Rei.",
-      tags: ["Kakak Jahil", "Pemicu Cemburu", "Modis"]
-    },
-    {
-      id: "moka",
-      name: "Moka",
-      initial: "M",
-      image: "assets/images/characters/moka.jpg",
-      role: "Kucing Kafe",
-      age: "Anak Kucing",
-      profession: "Maskot Bakoel Koffie",
-      personality: "Manja, Tenang, Menghangatkan Suasana",
-      color: "#8C5C38",
-      quote: "Dengkuran halus di dekat kaki Rei yang sanggup mencairkan ketegangan apa pun.",
-      bio: "Anak kucing berbulu belang cokelat susu yang diselamatkan Rei dari emperan kafe di Bab 15. Kehadirannya menjadi saksi hangat kebersamaan Rei, Arletta, dan Winda, sekaligus katalis rasa sayang di antara mereka.",
-      tags: ["Anak Kucing", "Pencuri Perhatian", "Maskot Kedai"]
-    }
-  ]
-};
+if prefix is None:
+    raise RuntimeError("Could not locate 'const NOVEL_CHAPTERS = ' in assets/js/chapters-data.js")
 
-const NOVEL_CHAPTERS = """ + json.dumps(chapters_output, indent=2, ensure_ascii=False) + """;
-"""
+output_js = prefix + json.dumps(chapters_output, indent=2, ensure_ascii=False) + ";\n"
 
-with open("assets/js/chapters-data.js", "w", encoding="utf-8") as f:
+with open(chapters_js_path, "w", encoding="utf-8") as f:
     f.write(output_js)
 
-print("SUCCESS: Updated assets/js/chapters-data.js without emojis and with character image support!")
+print(f"SUCCESS: Regenerated {chapters_js_path} with coordinate-faithful PDF layout for {sum(1 for c in chapters_output if c['available'])} chapters.")

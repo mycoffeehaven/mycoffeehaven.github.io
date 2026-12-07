@@ -287,27 +287,40 @@ body.reader-body.font-sans .novel-content {
 }
 
 .novel-content p {
-  margin-bottom: 1.6em;
+  margin-bottom: 1.35em;
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
 }
 
-/* Paragraph styling for dialogues */
-.novel-content p.dialogue {
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--r-border);
+/* PDF-faithful headings, centered lines, and indented chat/quote blocks */
+.novel-content .pov-heading {
+  text-align: center;
+  font-weight: 700;
+  margin: 2rem 0 1.5rem;
+  color: var(--r-text);
+  letter-spacing: 0.02em;
 }
 
-.novel-content p:first-of-type::first-letter {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3.5rem;
-  float: left;
-  line-height: 0.8;
-  padding-right: 0.4rem;
-  padding-top: 0.1rem;
-  color: var(--r-gold);
-  font-weight: 600;
+.novel-content > .pov-heading:first-child {
+  margin-top: 0;
+}
+
+.novel-content .center-line {
+  text-align: center;
+  margin: 1.6rem 0 1.4rem;
+  color: var(--r-text);
+}
+
+.novel-content .sub-heading {
+  font-weight: 700;
+  margin: 1.85rem 0 1rem;
+  text-align: left;
+  color: var(--r-text);
+}
+
+.novel-content p.quote-indent {
+  padding-left: 1.25rem;
 }
 
 /* Section divider within chapter */
@@ -316,11 +329,16 @@ body.reader-body.font-sans .novel-content {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin: 3rem 0;
+  margin: 2.25rem 0;
   color: var(--r-gold);
   font-size: 0.85rem;
   letter-spacing: 0.3em;
   opacity: 0.8;
+}
+
+.scene-break + .pov-heading,
+.scene-break + .center-line {
+  margin-top: 0.25rem;
 }
 
 .scene-break::before,
@@ -862,6 +880,22 @@ body.reader-body.font-sans .novel-content {
 
 /* --- Responsive Adjustments for Mobile --- */
 @media (max-width: 768px) {
+  .reader-header-inner {
+    padding: 0.6rem 0.85rem;
+    gap: 0.5rem;
+  }
+  .reader-back-btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.82rem;
+  }
+  .reader-header-actions {
+    gap: 0.3rem;
+  }
+  .reader-tool-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
   .reader-main {
     padding: 2rem 1.15rem 6.5rem;
   }
@@ -872,6 +906,10 @@ body.reader-body.font-sans .novel-content {
   .novel-content p {
     text-align: left;
   }
+  .novel-content .pov-heading,
+  .novel-content .center-line {
+    text-align: center;
+  }
   .reader-chapter-heading-small {
     display: none;
   }
@@ -881,5 +919,21 @@ body.reader-body.font-sans .novel-content {
   }
   .keyboard-hint {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .reader-back-btn span {
+    display: none;
+  }
+  .reader-back-btn {
+    padding: 0.45rem;
+  }
+  .reader-title-center {
+    padding: 0 0.25rem;
+  }
+  .reader-tool-btn {
+    width: 32px;
+    height: 32px;
   }
 }
