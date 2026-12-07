@@ -845,6 +845,11 @@ body.has-resume-banner .hero {
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
+  overflow-wrap: break-word;
+}
+
+.premise-text {
+  min-width: 0;
 }
 
 .premise-text h3 {
@@ -880,6 +885,7 @@ body.has-resume-banner .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 .premise-feature {
@@ -888,6 +894,7 @@ body.has-resume-banner .hero {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-soft);
   position: relative;
+  min-width: 0;
 }
 
 .feature-num {
@@ -1048,13 +1055,13 @@ body.has-resume-banner .hero {
 
 .characters-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 2rem;
 }
 
 /* Spotlight 2-Lead Characters on Home Page */
 .characters-grid--spotlight {
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   max-width: 900px;
   margin: 0 auto 2.5rem;
 }
@@ -2887,7 +2894,7 @@ body.drawer-locked {
    ========================================================================== */
 @media (max-width: 992px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
     gap: 3rem;
   }
@@ -2904,14 +2911,14 @@ body.drawer-locked {
     justify-content: center;
   }
   .premise-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
   .setting-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .author-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
     gap: 2.5rem;
   }
@@ -2925,12 +2932,102 @@ body.drawer-locked {
     border-radius: var(--radius-md);
   }
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 1.15rem;
+  }
+  .story-arc-section,
+  .characters-section,
+  .chapters-section,
+  .setting-section,
+  .author-section,
+  .guestbook-section {
+    padding: 4.25rem 0;
+  }
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    padding: 0.3rem 0.85rem;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .btn-primary-hero,
+  .btn-secondary-hero {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    padding: 0.85rem 1.4rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+  .hero-visual-card {
+    padding: 2.25rem 1.35rem;
+  }
+  .premise-card {
+    padding: 1.65rem 1.25rem;
+    gap: 1.75rem;
+    margin-bottom: 2.75rem;
+  }
+  .premise-text h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .premise-text p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .premise-highlight {
+    padding: 0.9rem 1.1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .premise-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .premise-feature {
+    padding: 1.15rem 1.2rem;
+  }
+  .premise-feature h4 {
+    font-size: 1.12rem;
+  }
+  .character-card,
+  .teaser-card,
+  .setting-card,
+  .directory-callout-card,
+  .char-bottom-cta {
+    padding: 1.65rem 1.25rem;
+  }
+  .novel-progress-box {
+    padding: 1.5rem 1.25rem;
+    margin-top: 2.25rem;
+  }
+  .progress-header {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .progress-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .inner-page-hero {
+    padding: 6rem 0 2.75rem;
+  }
+  .toolbar-search-wrap {
+    min-width: 100%;
+  }
   .navbar {
     padding: 0.7rem 0;
   }
@@ -3242,7 +3339,7 @@ body.drawer-locked {
 /* Compact Grid View for bab.html */
 .compact-grid-view {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 1.15rem;
   margin-bottom: 3rem;
 }
